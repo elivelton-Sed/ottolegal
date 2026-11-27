@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Otto — Sobre Nós</title>
+        <link rel="icon" href="img/mascote/favicon-128.png" type="image/png" />
+        <link rel="apple-touch-icon" href="img/mascote/favicon-128.png" />
+        <link type="text/css" rel="stylesheet" href="style.css" />
+        <script defer src="config.js"></script>
+        <script defer src="dados-jogos.js"></script>
+        <script defer src="script.js"></script>
+    </head>
+
+    <body>
+        <div class="mascote-gutter-esquerda" aria-hidden="true">
+            <div class="mascote-grande-wrap" id="mascoteGrandeEsquerda" title="Oi! Eu sou o Otto! 🦑">
+                <div class="mascote-grande-balao glass" id="mascoteGrandeBalao">くコ:彡 Conheça nossa equipe!</div>
+                <img src="img/mascote/alt.png" alt="Mascote Otto" class="mascote-grande-img" />
+            </div>
+        </div>
+
+        <div id="container">
+            <header id="headerArea">
+                <nav id="navbar" aria-label="Navegação Principal">
+                    <a href="index.html" class="glass home-btn" title="Voltar à Página Inicial">
+                        <img src="img/mascote/alt.png" alt="Mascote Otto" class="mascote-nav" />
+                        <span>Otto</span>
+                    </a>
+
+                    <input
+                        type="search"
+                        placeholder="🔍 Pesquisar jogos (Enter)..."
+                        id="pesquisa"
+                        class="glass"
+                        aria-label="Pesquisar jogos"
+                    />
+
+                    <div class="navbar-actions">
+                        <button type="button" class="glass" id="cam" title="Busca por câmera (em breve)" aria-label="Câmera">
+                            <img src="img/camera.svg" alt="Câmera" class="icon" />
+                        </button>
+
+                        <button type="button" class="glass" id="mic" title="Busca por voz (em breve)" aria-label="Microfone">
+                            <img src="img/mic.svg" alt="Microfone" class="icon" />
+                        </button>
+                    </div>
+                </nav>
+            </header>
+
+            <div id="flex">
+                <main>
+                    <div class="barra-voltar">
+                        <a href="index.html" class="glass btn-voltar">← Voltar ao Catálogo</a>
+                    </div>
+
+                    <div class="glass2 sobre-card">
+                        <div class="sobre-mascote-topo">
+                            <img src="img/mascote/alt.png" alt="Mascote Otto" class="sobre-mascote-img" />
+                            <div>
+                                <h3>Sobre o Projeto</h3>
+                                <h5>
+                                    Projeto criado para a Feira de Ciências da <b>Escola Estadual Arlindo de Andrade Gomes</b>,
+                                    com foco em informar jovens, famílias e educadores sobre a sinopse e a Classificação Indicativa
+                                    dos jogos mais populares.
+                                </h5>
+                            </div>
+                        </div>
+
+                        <h6>Alunas:</h6>
+                        <h5>Katalin Milhomens França Cseke — Design do site, Código.</h5>
+                        <h5>Amanda Akemi Uema — Design do site, Arte.</h5>
+
+                        <h6>Orientadores:</h6>
+                        <h5>Juka — Orientador.</h5>
+                        <h5>Elivelton — Coorientador.</h5>
+
+                        <h6>Ajuda Adicional (não é aluna da escola):</h6>
+                        <h5>Anne Prado de Oliveira Pimenta — Ajuda adicional com Design e Código.</h5>
+
+                        <h6>Créditos e Dados:</h6>
+                        <h5>Sadgrl's Layout Builder — Inspiração de layout base.</h5>
+                        <h5>Google Fonts — Ícones.</h5>
+                        <h5>RAWG Video Games Database API &amp; ClassInd (Ministério da Justiça) — Dados de jogos e faixas etárias.</h5>
+                    </div>
+                </main>
+            </div>
+
+            <footer id="footer">
+                <a href="index.html"><b>Início</b></a>
+                <span>•</span>
+                <a href="sobre.html"><b>Sobre nós</b></a>
+            </footer>
+        </div>
+    </body>
+</html>

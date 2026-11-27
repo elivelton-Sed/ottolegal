@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Otto — Catálogo & Classificação Indicativa</title>
+        <link rel="icon" href="img/mascote/favicon-128.png" type="image/png" />
+        <link rel="apple-touch-icon" href="img/mascote/favicon-128.png" />
+        <link type="text/css" rel="stylesheet" href="style.css" />
+        <script defer src="config.js"></script>
+        <script defer src="dados-jogos.js"></script>
+        <script defer src="script.js"></script>
+    </head>
+
+    <body>
+        <div class="mascote-gutter-esquerda" aria-hidden="true">
+            <div class="mascote-grande-wrap" id="mascoteGrandeEsquerda" title="Oi! Eu sou o Otto! 🦑">
+                <div class="mascote-grande-balao glass" id="mascoteGrandeBalao">くコ:彡 Bem-vindo ao Otto!</div>
+                <img src="img/mascote/alt.png" alt="Mascote Otto" class="mascote-grande-img" />
+            </div>
+        </div>
+
+        <div id="container">
+            <header id="headerArea">
+                <nav id="navbar" aria-label="Navegação Principal">
+                    <a href="index.html" class="glass home-btn" title="Página Inicial">
+                        <img src="img/mascote/alt.png" alt="Mascote Otto" class="mascote-nav" />
+                        <span>Otto</span>
+                    </a>
+
+                    <input
+                        type="search"
+                        placeholder="🔍 Pesquisar jogos..."
+                        id="pesquisa"
+                        class="glass"
+                        aria-label="Pesquisar jogos pelo nome, gênero ou classificação"
+                    />
+
+                    <div class="navbar-actions">
+                        <button type="button" class="glass" id="cam" title="Busca por câmera (em breve)" aria-label="Câmera">
+                            <img src="img/camera.svg" alt="Câmera" class="icon" />
+                        </button>
+
+                        <button type="button" class="glass" id="mic" title="Busca por voz (em breve)" aria-label="Microfone">
+                            <img src="img/mic.svg" alt="Microfone" class="icon" />
+                        </button>
+
+                        <button
+                            type="button"
+                            class="glass btn-filtros-toggle"
+                            id="btnFiltros"
+                            aria-expanded="false"
+                            aria-controls="rightSidebar"
+                            title="Mostrar ou recolher painel de filtros"
+                        >
+                            🎛️ Filtros
+                        </button>
+                    </div>
+                </nav>
+            </header>
+
+            <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+            <div id="flex">
+                <main>
+                    <!-- Seção dinâmica de Busca / Filtros -->
+                    <section id="secaoBusca" hidden>
+                        <div class="busca-topo">
+                            <div>
+                                <h2 id="tituloBusca">Resultados</h2>
+                                <h5 id="contadorBusca" class="carrossel-subtitulo">0 jogos encontrados</h5>
+                            </div>
+                            <button type="button" id="limparBusca" class="glass btn-limpar-busca">
+                                ✕ Limpar busca/filtros
+                            </button>
+                        </div>
+                        <div id="gradeResultados" class="games-grid"></div>
+                    </section>
+
+                    <!-- Seção principal com os 3 Carrosséis -->
+                    <section id="secaoCarrosseis">
+                        <div class="carrossel-bloco">
+                            <h2>Mais Populares</h2>
+                            <h5 class="carrossel-subtitulo">Os jogos mais famosos e jogados pela comunidade</h5>
+                            <div class="list-wrapper">
+                                <ul id="carrossel-populares" class="list"></ul>
+                                <button
+                                    onclick="rolarCarrossel('carrossel-populares', -1)"
+                                    class="button button--previous"
+                                    type="button"
+                                    aria-label="Jogos anteriores"
+                                >
+                                    ←
+                                </button>
+                                <button
+                                    onclick="rolarCarrossel('carrossel-populares', 1)"
+                                    class="button button--next"
+                                    type="button"
+                                    aria-label="Próximos jogos"
+                                >
+                                    →
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="carrossel-bloco">
+                            <h2>Livre, 10 e 12 Anos</h2>
+                            <h5 class="carrossel-subtitulo">Aventuras, esportes e criatividade para todas as idades</h5>
+                            <div class="list-wrapper">
+                                <ul id="carrossel-familia" class="list"></ul>
+                                <button
+                                    onclick="rolarCarrossel('carrossel-familia', -1)"
+                                    class="button button--previous"
+                                    type="button"
+                                    aria-label="Jogos anteriores"
+                                >
+                                    ←
+                                </button>
+                                <button
+                                    onclick="rolarCarrossel('carrossel-familia', 1)"
+                                    class="button button--next"
+                                    type="button"
+                                    aria-label="Próximos jogos"
+                                >
+                                    →
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="carrossel-bloco">
+                            <h2>Ação, RPG &amp; Intensos (14+ a 18+)</h2>
+                            <h5 class="carrossel-subtitulo">Histórias densas e combates com classificação juvenil/adulta</h5>
+                            <div class="list-wrapper">
+                                <ul id="carrossel-intensos" class="list"></ul>
+                                <button
+                                    onclick="rolarCarrossel('carrossel-intensos', -1)"
+                                    class="button button--previous"
+                                    type="button"
+                                    aria-label="Jogos anteriores"
+                                >
+                                    ←
+                                </button>
+                                <button
+                                    onclick="rolarCarrossel('carrossel-intensos', 1)"
+                                    class="button button--next"
+                                    type="button"
+                                    aria-label="Próximos jogos"
+                                >
+                                    →
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+
+                <aside id="rightSidebar" aria-label="Filtros de Jogos">
+                    <div class="sidebar-topo">
+                        <h3>Filtros</h3>
+                        <button type="button" id="fecharSidebar" class="glass btn-fechar-sidebar" title="Recolher filtros">
+                            ✕
+                        </button>
+                    </div>
+
+                    <div class="sidebar-mascote-box glass2" id="mascoteSidebarCard" title="Clique no Otto para uma dica!">
+                        <img
+                            src="img/mascote/biximprapordolado.png"
+                            alt="Otto, o mascote lula do site"
+                            class="sidebar-mascote-img"
+                        />
+                        <p id="mascoteFala" class="sidebar-mascote-fala">
+                            Oi! Eu sou o <b>Otto</b>! Escolha uma idade ou gênero abaixo! 🦑
+                        </p>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <span class="filtro-grupo-titulo">Classificação Indicativa:</span>
+                        <div class="grade-classind-filtros">
+                            <button type="button" class="glass filtro-classind btn-todos selecionado" data-rating="todos">
+                                Todas as Idades
+                            </button>
+                            <button type="button" class="glass filtro-classind" data-rating="L" title="Livre">
+                                <img src="img/classind/L.svg" alt="L" /> L
+                            </button>
+                            <button type="button" class="glass filtro-classind" data-rating="10" title="10 anos">
+                                <img src="img/classind/10.svg" alt="10" /> 10
+                            </button>
+                            <button type="button" class="glass filtro-classind" data-rating="12" title="12 anos">
+                                <img src="img/classind/12.svg" alt="12" /> 12
+                            </button>
+                            <button type="button" class="glass filtro-classind" data-rating="14" title="14 anos">
+                                <img src="img/classind/14.svg" alt="14" /> 14
+                            </button>
+                            <button type="button" class="glass filtro-classind" data-rating="16" title="16 anos">
+                                <img src="img/classind/16.svg" alt="16" /> 16
+                            </button>
+                            <button type="button" class="glass filtro-classind" data-rating="18" title="18 anos">
+                                <img src="img/classind/18.svg" alt="18" /> 18
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <span class="filtro-grupo-titulo">Gênero:</span>
+                        <div class="lista-generos-filtros">
+                            <button type="button" class="glass filtro-genero selecionado" data-genre="todos">Todos</button>
+                            <button type="button" class="glass filtro-genero" data-genre="Ação">Ação</button>
+                            <button type="button" class="glass filtro-genero" data-genre="Aventura">Aventura</button>
+                            <button type="button" class="glass filtro-genero" data-genre="RPG">RPG</button>
+                            <button type="button" class="glass filtro-genero" data-genre="Tiro">Tiro</button>
+                            <button type="button" class="glass filtro-genero" data-genre="Plataforma">Plataforma</button>
+                            <button type="button" class="glass filtro-genero" data-genre="Mundo Aberto">Mundo Aberto</button>
+                            <button type="button" class="glass filtro-genero" data-genre="Indie">Indie</button>
+                        </div>
+                    </div>
+
+                    <button type="button" id="resetarFiltrosSidebar" class="glass btn-reset-sidebar">
+                        ↺ Limpar Filtros
+                    </button>
+
+                    <div id="apiStatusBadge" class="glass2 api-status-badge">
+                        Carregando catálogo...
+                    </div>
+                </aside>
+            </div>
+
+            <footer id="footer">
+                <a href="index.html"><b>Início</b></a>
+                <span>•</span>
+                <a href="sobre.html"><b>Sobre nós</b></a>
+            </footer>
+        </div>
+    </body>
+</html>
